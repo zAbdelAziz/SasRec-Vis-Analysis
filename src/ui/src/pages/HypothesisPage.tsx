@@ -61,7 +61,7 @@ export default function HypothesisPage() {
     </div>}
 
     {researchIntro && <ResearchQuestionHeader {...researchIntro} />}
-    {!notebook && phase === 2 && <div className="text-sm text-slate-600">{hypothesis.phaseTwo}</div>}
+    {pair !== 'a' && !notebook && phase === 2 && <div className="text-sm text-slate-600">{hypothesis.phaseTwo}</div>}
     {!notebook && status?.dataset.id_mapping !== 'verified' &&
       <MetadataSetupNotice dataset={status?.dataset} refresh={refresh} />}
 
@@ -75,7 +75,7 @@ export default function HypothesisPage() {
         {notebook ? <NotebookSavedPanel key={scope} hypothesis={hypothesis.id} onResult={onResult} /> :
           <AnalysisRunPanel key={scope} hypothesis={hypothesis.id} phase={phase} pair={pair} onResult={onResult} ready={ready} />}
       </section>
-      {notebook ? <ResearchMaterials key="pair-b-research-materials" /> :
+      {notebook ? <ResearchMaterials key="pair-b-research-materials" /> : pair !== 'a' &&
         <section className="surface min-w-0 p-4 lg:p-5" aria-label="How analysis works">
           <h2 className="mb-3 text-base font-bold text-slate-900">How analysis works</h2>
           <HowAnalysisWorks hypothesis={hypothesis} phase={phase} result={visibleResult} />

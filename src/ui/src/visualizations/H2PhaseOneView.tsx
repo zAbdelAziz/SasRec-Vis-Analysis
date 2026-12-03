@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import type { Data } from 'plotly.js';
 import PlotFrame from '../components/PlotFrame';
 import { useAnalysisStore } from '../store/useAnalysisStore';
-import ResearchQuestionHeader from '../components/ResearchQuestionHeader';
-import { MovieLists } from './H2MovieLists';
 import { entries, mean, num, str, unique } from '../lib/records';
 import { relativeYearLabel, CHANGE_COLORS } from '../lib/visualizationData';
 import type { VizProps } from './types';
@@ -27,10 +25,9 @@ export default function H2PhaseOneView({ result, scope, onPick }: VizProps) {
     (!filters?.genre || filters.genre === 'all' || (record.dominant_genres as string[]).includes(filters.genre)))
     .sort((a, b) => sortMode === 'magnitude' ? Math.abs(num(b, 'shift_years')) - Math.abs(num(a, 'shift_years')) || num(a, 'user_id') - num(b, 'user_id') :
       num(a, 'history_mean_year') - num(b, 'history_mean_year') || num(a, 'user_id') - num(b, 'user_id'));
-  // Keep the detail chart populated on first load; prefer a saved example for movie drill-down.
+  // Keep the detail chart populated on first load.
   const selected = records.find((record) => num(record, 'user_id') === userId) ??
     records.find((record) => result.examples.some((ex) => num(ex, 'user_id') === num(record, 'user_id'))) ?? records[0];
-  const example = selected ? result.examples.find((record) => num(record, 'user_id') === num(selected, 'user_id')) : undefined;
   const ids = records.map((record) => num(record, 'user_id'));
   const activeId = selected ? num(selected, 'user_id') : null;
   const labels = records.map((record) => `User ${num(record, 'user_id')}`);
@@ -61,9 +58,7 @@ export default function H2PhaseOneView({ result, scope, onPick }: VizProps) {
   ] : [];
 
   return <div className="space-y-4">
-    <ResearchQuestionHeader question="Does SASRec recommend movies from newer release years?"
-      explanation="Compare the average release years of a user's history and recommendations, then inspect the selected user's release-decade mix."
-      readingHint="Gray dot = history average; teal/right or orange/left triangle = recommendation average. The right chart shows which decades contributed." />
+    <h2 className="text-base font-bold text-slate-900">Does SASRec recommend newer movies?</h2>
     <div className="surface flex flex-wrap items-end gap-2 px-3 py-3 xl:flex-nowrap xl:gap-3" aria-label="Release-year exploration controls">
       <label className="min-w-[140px] flex-[1_1_160px] text-[11px] font-semibold text-slate-600 xl:flex-[0_1_195px]">
         History window
@@ -105,7 +100,7 @@ export default function H2PhaseOneView({ result, scope, onPick }: VizProps) {
     <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <div className="min-w-0 max-h-[740px] overflow-y-auto rounded-xl border border-slate-200 bg-white">
         <PlotFrame title="Average release-year shift by user"
-          note="Select a dot or arrow to inspect the release-decade mix on the right. Scroll within the chart to see every user."
+          note="Gray dot = history; triangle = recommendations (right = newer, left = older). Select a user."
           data={arrows} height={Math.max(360, records.length * 26 + 135)}
           layout={{ xaxis: { title: { text: 'Average movie release year' }, side: 'top', tickformat: 'd',
             range: plottedYears.length ? [Math.min(...plottedYears) - 3, Math.max(...plottedYears) + 3] : undefined },
@@ -117,13 +112,12 @@ export default function H2PhaseOneView({ result, scope, onPick }: VizProps) {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h3 className="text-sm font-bold text-slate-900">Release-decade distribution</h3>
-            <p className="mt-1 text-xs text-slate-500">History · recommendations · eligible catalog</p>
           </div>
           <label className="text-xs font-semibold text-slate-700">Selected user
             <select className="field mt-1 max-w-56" value={selected ? String(activeId) : ''} onChange={(event) => event.target.value && pick(Number(event.target.value))}>
               <option value="">Select user…</option>
               {records.map((record) => <option key={num(record, 'user_id')} value={num(record, 'user_id')}>
-                User {num(record, 'user_id')}{result.examples.some((ex) => num(ex, 'user_id') === num(record, 'user_id')) ? ' · movies saved' : ''}
+                User {num(record, 'user_id')}
               </option>)}
             </select>
           </label>
@@ -133,9 +127,11 @@ export default function H2PhaseOneView({ result, scope, onPick }: VizProps) {
             <span>History <strong className="text-slate-900">{year(selected.history_mean_year)}</strong></span>
             <span>Recommendations <strong className="text-slate-900">{year(selected.recommendation_mean_year)}</strong></span>
             <span>Available <strong className="text-slate-900">{year(selected.catalog_mean_year)}</strong></span>
+            <span>Shift <strong>{relativeYearLabel(num(selected, 'shift_years'))}</strong></span>
+            <span>Popular unseen <strong>{year(selected.popular_mean_year)}</strong></span>
           </div>
           <PlotFrame title="Share of movies released in each decade"
-            note="Percentages use movies with known years. The available catalog is context, not a causal explanation."
+            note="Shares include movies with known release years."
             data={[
               ['history_decades', 'History', CHANGE_COLORS.baseline],
               ['recommendation_decades', 'Recommendations', CHANGE_COLORS.increase],
@@ -147,7 +143,7 @@ export default function H2PhaseOneView({ result, scope, onPick }: VizProps) {
             layout={{ barmode: 'group', xaxis: { title: { text: 'Release decade' }, tickangle: -35 },
               yaxis: { title: { text: 'Share of known-year movies' }, tickformat: '.0%' },
               legend: { orientation: 'h', y: 1.17 }, margin: { l: 70, r: 14, t: 50, b: 72 } }} />
-          <p className="text-xs text-slate-600">Known years: history {num(selected, 'history_known')}/{num(selected, 'window_length')}; recommendations {num(selected, 'recommendation_known')}/{num(selected, 'recommendation_count')}; catalog {num(selected, 'candidate_known')}/{num(selected, 'candidate_count')}. Popular-unseen reference: {year(selected.popular_mean_year)}.</p>
+          {(num(selected, 'history_known') < num(selected, 'window_length') || num(selected, 'recommendation_known') < num(selected, 'recommendation_count') || num(selected, 'candidate_known') < num(selected, 'candidate_count')) && <p className="text-xs text-slate-600">Known years: history {num(selected, 'history_known')}/{num(selected, 'window_length')} · recommendations {num(selected, 'recommendation_known')}/{num(selected, 'recommendation_count')} · catalog {num(selected, 'candidate_known')}/{num(selected, 'candidate_count')}</p>}
         </> : <p className="rounded-lg bg-slate-50 p-4 text-sm text-slate-600">No user matches the selected filters.</p>}
       </section>
     </div>
@@ -155,9 +151,5 @@ export default function H2PhaseOneView({ result, scope, onPick }: VizProps) {
     {(Number(result.views.skipped_users) > 0 || Number(result.views.catalog_missing_years) > 0) && <p className="text-xs text-slate-500">
       Data coverage: {String(result.views.catalog_missing_years)} catalog movies with unknown release year, {String(result.views.skipped_users)} sampled users not comparable. Unknown years are excluded.
     </p>}
-    {selected && <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
-      <h3 className="mb-2 text-sm font-bold text-slate-900">Movies behind user {activeId}'s comparison</h3>
-      {example ? <MovieLists example={example} window={reference} /> : <p className="text-sm text-slate-600">Averages are available for this user, but individual movie titles were not saved. Choose a user marked “movies saved” to inspect the lists.</p>}
-    </section>}
   </div>;
 }

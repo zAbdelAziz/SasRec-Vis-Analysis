@@ -15,7 +15,7 @@ export default function DivergingBarChart({ values, selectedId, onSelect }: Prop
       line: { color: values.map((item) => item.userId === selectedId ? '#0f172a' : '#ffffff'), width: values.map((item) => item.userId === selectedId ? 2 : 0) } },
     hovertemplate: '%{y}<br>History → recommendations: %{text}<extra></extra>' }] : [];
   return <PlotFrame title="How each user's main genre changed"
-    note="Each row shows one user's most common genre in their history. Right of zero = a larger share in recommendations; left = a smaller share. Select a bar to inspect its movies."
+    note="Right = more of the dominant historical genre; left = less. Select a bar to compare genre shares."
     data={series} height={Math.max(360, values.length * 29 + 130)}
     layout={{ margin: { l: 205, r: 30, t: 18, b: 65 }, showlegend: false,
       xaxis: { title: { text: 'Change in share (percentage points)' }, range: [-maxMagnitude * 1.17, maxMagnitude * 1.17], zeroline: true, zerolinecolor: '#475569', ticksuffix: ' pp' },

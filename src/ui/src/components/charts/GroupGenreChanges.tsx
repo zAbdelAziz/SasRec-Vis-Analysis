@@ -34,7 +34,7 @@ export default function GroupGenreChanges({ groupLabel, estimates, selectedGenre
       color: '#64748b', thickness: 1.2, width: 3 },
   };
   return <PlotFrame title="Genre changes in the selected group"
-    note={`Eight largest changes for ${groupLabel}${shown.length > 8 ? ', plus selected genre' : ''}. Right = more, left = less; whiskers show 95% intervals. Select a bar to change the highlighted genre.`}
+    note={`Eight largest changes${shown.length > 8 ? ' + selected genre' : ''}. Whiskers = 95% intervals. Select a genre.`}
     data={shown.length ? [trace] : []} height={Math.max(355, shown.length * 34 + 100)}
     layout={{ margin: { l: 110, r: 35, t: 30, b: 65 },
       xaxis: { title: { text: 'Mean change (percentage points)' }, range: [-maxAbsolute, maxAbsolute], ticksuffix: ' pp', zeroline: true, zerolinecolor: '#475569' },

@@ -21,10 +21,10 @@ export default function GenreDumbbellChart({ items, selectedGenre, onSelect, sho
       line: { color: '#ffffff', width: 1 } },
     hovertemplate: '%{y}<br>%{text}<extra></extra>' } as Data));
   return <PlotFrame title="Which genres changed for this user?"
-    note="Gray dots are shares in the movie history; teal diamonds are shares in recommendations. The connecting line shows the size and direction of the change. Select a genre to highlight its movies."
+    note="Gray = history; teal = recommendations. Eight largest changes by default."
     data={[connections, ...dots]} height={Math.max(360, shown.length * 32 + 140)}
     layout={{ margin: { l: 115, r: 25, t: 34, b: 60 },
-      xaxis: { title: { text: 'Share of movies (%)' }, range: [0, 100], ticksuffix: '%' },
+      xaxis: { title: { text: 'Genre share (%)' }, range: [0, 100], ticksuffix: '%' },
       yaxis: { categoryorder: 'array', categoryarray: names, autorange: 'reversed' },
       legend: { orientation: 'h', y: 1.12 } }}
     onPoint={(point) => { if (point.customdata !== undefined) onSelect(String(point.customdata)); }} />;

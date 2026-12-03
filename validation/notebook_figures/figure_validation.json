@@ -1,0 +1,42 @@
+{
+  "source": "verbatim plotting cells from original research notebook",
+  "original_research_modified": false,
+  "figures": [
+    "genre_share_change.png",
+    "recommendation_popularity_profile.png",
+    "q5_user_input_output_density.png",
+    "sampled_test_hit_by_target_popularity.png",
+    "same_second_order_sensitivity.png",
+    "release_year_profiles.png",
+    "popularity_by_history_genre_diversity.png",
+    "sensitivity_by_latest_tie_size.png"
+  ],
+  "numeric_checks": {
+    "popularity_history_to_recommendation_summary": true,
+    "q5_user_level_shift_summary": true,
+    "popularity_by_history_genre_diversity": false,
+    "sensitivity_by_latest_tie_size": false
+  },
+  "differences": {
+    "popularity_by_history_genre_diversity": {
+      "original_rows": 3,
+      "reproduced_rows": 3,
+      "max_abs_column_difference": {
+        "mean_effective_genres": 0.0006449050948953428,
+        "mean_q5_exposure_gap": 9.00276685351642e-05,
+        "gap_ci_low": 0.0005453209935425973,
+        "gap_ci_high": 0.0007166409901848692
+      }
+    },
+    "sensitivity_by_latest_tie_size": {
+      "original_rows": 4,
+      "reproduced_rows": 4,
+      "max_abs_column_difference": {
+        "mean_rbo_dissimilarity": 0.0,
+        "rbo_ci_low": 0.001139498522931992,
+        "rbo_ci_high": 0.0006074892681209865
+      }
+    }
+  },
+  "ok": false
+}
