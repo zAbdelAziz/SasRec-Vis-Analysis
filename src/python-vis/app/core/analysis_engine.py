@@ -61,6 +61,9 @@ class AnalysisEngine:
 
     def run(self, hypothesis, phase, pair, values=None, progress=None):
         self._validate(hypothesis, phase, pair)
+        if hypothesis == 'h5' and phase == 2 and pair == 'b':
+            raise AnalysisPrerequisite(
+                'Pair B H5 Phase II is a saved notebook analysis. Reload its artifact; rerun the source notebook to recompute it.')
         if is_notebook(hypothesis, phase, pair):
             raise AnalysisPrerequisite(
                 'Original Pair B notebook outputs are available read-only. '

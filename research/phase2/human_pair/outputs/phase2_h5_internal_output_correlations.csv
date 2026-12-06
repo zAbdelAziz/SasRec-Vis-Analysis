@@ -1,0 +1,6 @@
+x,y,method,rho,p_value,n
+visible_latest_timestamp_tie_size,rbo_dissimilarity,Spearman,0.8003207873214904,0.0,6040
+visible_latest_timestamp_tie_size,final_state_cosine_displacement,Spearman,0.8193099021053002,0.0,6040
+final_state_cosine_displacement,rbo_dissimilarity,Spearman,0.8856578336366863,0.0,6040
+abs_attention_order_change,rbo_dissimilarity,Spearman,0.7333393173478142,0.0,6040
+abs_gradient_order_change,rbo_dissimilarity,Spearman (matched gradient sample),0.6354852188593599,1.2417197681318655e-46,400

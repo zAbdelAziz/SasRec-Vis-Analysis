@@ -68,3 +68,15 @@ For the same-second reversal stress test, the latest-timestamp group was compute
 **Finding:** Among 6,040 users, the recommendation list has a higher Q5 share than recent history for 3,322 users (55.0%), the same share for 570 (9.4%), and a lower share for 2,148 (35.6%). The paired mean increase is 3.6 percentage points (95% user-bootstrap CI: 3.1–4.1). Thus, the overall increase is not universal: more than a third of users receive a Top-20 with a smaller Q5 share than their recent input history.
 
 **Added outputs:** `q5_user_input_output_density.png` and `q5_user_level_shift_summary.csv`. The notebook includes the reproducible hexbin plot and summary calculation.
+
+## Entry 6 — Revise Phase I after midpoint feedback
+
+**User-provided feedback:** The instructor asked us to introduce the task, model, and data more clearly; put the findings directly on the visualizations; and compare the AI-aided and human-only pairs' workflows, visual outputs, and findings in the reflection.
+
+**AI-assisted revisions:** Expanded the root and AI-pair READMEs to state the next-item-ranking task, shared SASRec checkpoint and settings, MovieLens-1M data and cohort sizes, and the main behavioral findings. Added titles and callouts to the key plots so the principal results are visible without relying only on nearby prose. Added the AI-aided/human-only comparison to `ai_reflection_midpoint.md`, using the user's confirmation that Pair B is the human-only pair and the saved Pair B results in the repository.
+
+**Comparison details recorded:** Pair B's saved H2 release-year result uses 40 users and is compared cautiously with the AI pair's 6,040-user analysis; Pair B's H3 genre result uses 300 users and is compared directionally with the full-sample Comedy and Adventure shifts; Pair B's H1 dominant-genre result uses 12 users and a different summary definition, so it is described as a complementary analysis rather than a direct replication. The reflection avoids making unsupported claims about which pair worked faster or felt more confident.
+
+**Visual review and correction:** Inspecting the updated PNGs revealed that the Q5 input/output callout overlapped the chart legend. The legend was moved to the upper-left empty area and the popularity figure was regenerated. The hexbin, genre, and timestamp-sensitivity callouts were visually checked for legibility. The timestamp figure continues to describe reversal within same-second groups as a stress test, not a reconstruction of true order.
+
+**Validation:** The modified notebook code had already passed Python syntax parsing. The annotated figures were regenerated from the saved Phase I outputs rather than rerunning model inference. This keeps the plotted summaries tied to the existing completed run; no new model results were inferred.
