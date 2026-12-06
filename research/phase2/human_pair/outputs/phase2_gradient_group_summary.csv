@@ -1,0 +1,9 @@
+latest_tie_group,order,metric,users,mean,ci_low,ci_high
+Latest timestamp singleton,canonical,gradient_latest_group_share,200,0.12904792082153574,0.12305091701593186,0.13500209486663603
+Latest timestamp singleton,canonical,gradient_latest_vs_previous_ratio,200,3.7315638288943838,3.4041151071499645,4.0929743175658775
+Latest timestamp singleton,tie_reversed,gradient_latest_group_share,200,0.12927115840855072,0.12319927692550633,0.13537505291878038
+Latest timestamp singleton,tie_reversed,gradient_latest_vs_previous_ratio,200,3.5231041055767083,3.231416846047138,3.8495545731261425
+Latest timestamp tied (2+),canonical,gradient_latest_group_share,200,0.2023679774595994,0.19181501062248263,0.21410473346036907
+Latest timestamp tied (2+),canonical,gradient_latest_vs_previous_ratio,200,2.1926450191507403,2.0717141365665634,2.328834171270282
+Latest timestamp tied (2+),tie_reversed,gradient_latest_group_share,200,0.20353139606696943,0.19255939666146837,0.21545642484661656
+Latest timestamp tied (2+),tie_reversed,gradient_latest_vs_previous_ratio,200,2.1659782843999986,2.0536722026791696,2.2851157970087077

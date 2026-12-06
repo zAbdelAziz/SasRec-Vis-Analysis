@@ -1,0 +1,5 @@
+latest_tie_group,order,users,spearman_attention_vs_gradient
+Latest timestamp singleton,canonical,200,0.32459611490287255
+Latest timestamp singleton,tie_reversed,200,0.3252861321533038
+Latest timestamp tied (2+),canonical,200,0.7123303082577065
+Latest timestamp tied (2+),tie_reversed,200,0.7099857496437411

@@ -1,0 +1,2 @@
+item_pairs,spearman_embedding_cosine_vs_genre_jaccard,spearman_p_value,mean_cosine_shared_genre,mean_cosine_no_shared_genre,mannwhitney_shared_greater_p_value
+244517,0.260495714022083,0.0,0.16643889248371124,0.08680975437164307,0.0

@@ -1,0 +1,5 @@
+,train_history_length,train_history_length,visible_tie_groups,visible_tie_groups
+,mean,std,mean,std
+latest_tie_group,,,,
+Latest timestamp singleton,143.315,179.13049558139505,24.85,17.201948586595623
+Latest timestamp tied (2+),143.57,180.53130715840288,24.89,17.27192801882399
