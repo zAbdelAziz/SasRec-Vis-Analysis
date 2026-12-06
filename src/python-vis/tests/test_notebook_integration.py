@@ -27,11 +27,11 @@ def test_registry_and_invalid_combinations(client):
         'h1': {'phase1': ['a', 'b'], 'phase2': ['a']},
         'h2': {'phase1': ['a'], 'phase2': ['a']},
         'h3': {'phase1': ['a'], 'phase2': ['a']},
-        'h4': {'phase1': ['b']}, 'h5': {'phase1': ['b']},
+        'h4': {'phase1': ['b']}, 'h5': {'phase1': ['b'], 'phase2': ['b']},
     }
     validate('h1', 1, 'b')
     for hypothesis, phase, pair in [('h2', 1, 'b'), ('h3', 2, 'b'),
-                                    ('h4', 1, 'a'), ('h4', 2, 'b'), ('h5', 2, 'b')]:
+                                    ('h4', 1, 'a'), ('h4', 2, 'b')]:
         with pytest.raises(ValueError):
             validate(hypothesis, phase, pair)
         assert client.get(f'/api/analyses/{hypothesis}/results?phase={phase}&pair={pair}').status_code == 422
@@ -43,6 +43,17 @@ def test_pair_a_uses_original_json(client):
     assert response.status_code == 200
     assert response.json()['run_id'] == stored['run_id']
     assert response.json()['n_records'] == stored['n_records']
+
+
+def test_pair_b_h5_phase_two_uses_saved_full_cohort_artifact(client):
+    response = client.get('/api/analyses/h5/results?phase=2&pair=b')
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result['n_records'] == 6040
+    assert result['hypothesis'] == 'h5'
+    assert result['phase'] == 2 and result['pair'] == 'b'
+    assert len(result['views']['displacement_scatter']) == 6040
+    assert client.post('/api/analyses/h5/run', json={'phase': 2, 'pair': 'b'}).status_code == 409
 
 
 @pytest.mark.parametrize('hypothesis', ['h1', 'h4', 'h5'])

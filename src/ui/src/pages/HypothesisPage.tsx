@@ -13,6 +13,7 @@ import NotebookSavedPanel from '../components/NotebookSavedPanel';
 import ResearchMaterials from '../components/ResearchMaterials';
 import ResearchQuestionHeader from '../components/ResearchQuestionHeader';
 import { pairBFraming } from '../content/pairBFraming';
+import ReadOnlyAnalysisPanel from '../components/ReadOnlyAnalysisPanel';
 
 export default function HypothesisPage() {
   const { id } = useParams();
@@ -37,8 +38,9 @@ export default function HypothesisPage() {
   if (!hypothesis) return <p className="text-slate-600">Hypothesis not found. Use the navigation above.</p>;
 
   const notebook = phase === 1 && pair === 'b';
+  const savedPhaseTwo = hypothesis.id === 'h5' && phase === 2 && pair === 'b';
   const researchIntro = notebook ? pairBFraming[hypothesis.id] : undefined;
-  const requiresMetadata = !notebook;
+  const requiresMetadata = !notebook && !savedPhaseTwo;
   const ready = !!status?.model.ready && !!status.dataset.ready &&
     (!requiresMetadata || status.dataset.id_mapping === 'verified');
   const visibleResult = result?.hypothesis === hypothesis.id && result?.phase === phase && result?.pair === pair ? result : null;
@@ -62,7 +64,7 @@ export default function HypothesisPage() {
 
     {researchIntro && <ResearchQuestionHeader {...researchIntro} />}
     {pair !== 'a' && !notebook && phase === 2 && <div className="text-sm text-slate-600">{hypothesis.phaseTwo}</div>}
-    {!notebook && status?.dataset.id_mapping !== 'verified' &&
+    {!notebook && !savedPhaseTwo && status?.dataset.id_mapping !== 'verified' &&
       <MetadataSetupNotice dataset={status?.dataset} refresh={refresh} />}
 
     <ErrorBoundary resetKey={`${scope}-${visibleResult?.run_id ?? ''}`}>
@@ -72,13 +74,15 @@ export default function HypothesisPage() {
     <footer className="grid items-start gap-4 border-t border-slate-200 pt-5 xl:grid-cols-2">
       <section className="surface min-w-0 p-4 lg:p-5" aria-label="Analysis controls">
         <h2 className="mb-3 text-base font-bold text-slate-900">Run or reload analysis</h2>
-        {notebook ? <NotebookSavedPanel key={scope} hypothesis={hypothesis.id} onResult={onResult} /> :
+        {notebook ? <NotebookSavedPanel key={scope} hypothesis={hypothesis.id} onResult={onResult} /> : savedPhaseTwo ?
+          <ReadOnlyAnalysisPanel key={scope} hypothesis={hypothesis.id} phase={phase} pair={pair} onResult={onResult} /> :
           <AnalysisRunPanel key={scope} hypothesis={hypothesis.id} phase={phase} pair={pair} onResult={onResult} ready={ready} />}
       </section>
       {notebook ? <ResearchMaterials key="pair-b-research-materials" /> : pair !== 'a' &&
         <section className="surface min-w-0 p-4 lg:p-5" aria-label="How analysis works">
           <h2 className="mb-3 text-base font-bold text-slate-900">How analysis works</h2>
-          <HowAnalysisWorks hypothesis={hypothesis} phase={phase} result={visibleResult} />
+          {savedPhaseTwo ? <p className="text-sm leading-relaxed text-slate-600">This page presents the saved full-cohort notebook analysis. It compares the canonical history with a controlled reversal of equal-timestamp events, then connects internal-state changes to Top-20 ranking changes. MovieLens does not reveal the true ordering within each same-second group.</p> :
+            <HowAnalysisWorks hypothesis={hypothesis} phase={phase} result={visibleResult} />}
         </section>}
     </footer>
   </div>;
